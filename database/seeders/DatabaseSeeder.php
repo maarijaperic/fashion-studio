@@ -13,11 +13,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Seed roles and order statuses first
+        $this->call([
+            RoleSeeder::class,
+            OrderStatusSeeder::class,
+        ]);
 
+        // Create test users
+        User::factory(10)->create();
+        
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        // Seed fashion studio data
+        $this->call([
+            DesignerSeeder::class,
+            SeasonalCollectionsSeeder::class,
+            SeasonalProductsSeeder::class,
+            OrderSeeder::class,
         ]);
     }
 }
